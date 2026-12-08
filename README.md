@@ -1,19 +1,26 @@
 # Predictive Analytics Playbook
 
-A practical guide to designing predictive analytics projects before picking a platform or a model.
+**[Open the website → What’s worth predicting?](https://jymiller.github.io/predictive-analytics-playbook/)**  
+No GitHub login needed. Start there for the visual Jay Plus One field lesson.
 
-Start with a decision someone can act on. Define how early the prediction must arrive, what action it could trigger, and what evidence would justify changing the current process. Then write the experiment once and let teams implement it on their own platforms.
+A practical playbook by **John Miller** for deciding which predictive analytics problems are worth solving, before choosing a platform or a model. The first example is transit fleet maintenance: can we identify a fault early enough to schedule an inspection rather than swap a bus mid-route?
 
-## Start here
+## Find your way around
 
-1. [Write the experiment brief](design/experiment-brief.md). Agree on the decision, the data available at scoring time, and what success costs.
-2. [Walk through predictive maintenance](examples/predictive-maintenance.md). Replay historical events and ask which assets a shop would have inspected before a repair.
-3. [Build on your platform](implementations/README.md). Keep the inputs, prediction contract, and evaluation consistent so results can be compared.
+| If you want to… | Start here |
+| --- | --- |
+| Understand the story | [Browse the website](https://jymiller.github.io/predictive-analytics-playbook/) for Albany and Ravenna, the decision timeline, and the break-even exercise. |
+| Decide what’s worth solving | Read the [value-case research](research/fleet-maintenance-value-case.md), then choose a target and the action it could change. |
+| Plan a fair experiment | Fill in the [experiment brief](design/experiment-brief.md): who acts, what they know then, useful lead time, a baseline, and the evidence needed for a pilot. |
+| See a worked example | Walk through [predictive maintenance](examples/predictive-maintenance.md) and its public data sources. |
+| Run or extend it | Try the [local Python replay](implementations/python/README.md) or build another [implementation](implementations/README.md) against the same evaluation rules. |
 
-## Research
+Run the example from the repository root with Python 3.10 or newer:
 
-[What’s worth predicting?](research/fleet-maintenance-value-case.md) uses two public transit cases, Albany and Ravenna, to show how to choose a failure worth preventing before choosing a model.
+```sh
+python3 implementations/python/replay.py
+```
 
-## What is here today
+It runs without credentials or a cloud account, and the data and results are deliberately fictional. The research links to public studies and datasets; it does not contain operational records, and the example does not validate a production model.
 
-This is a design and evaluation playbook. The [local Python replay](implementations/python/README.md) runs on fictional data. There is no deployed model, required cloud platform, or client data. The example links to public benchmark data without copying it into the repository.
+**Credit:** John Miller, *Predictive Analytics Playbook* (Jay Plus One). Please link back to [this repository](https://github.com/jymiller/predictive-analytics-playbook) when referencing the playbook. Third-party research and datasets retain their own terms.

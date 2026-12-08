@@ -29,16 +29,52 @@ article{border:1px solid var(--line);background:#fffdf8;padding:clamp(1rem,3vw,1
 .question{color:var(--deep);background:#e8efe7;border-left:4px solid var(--deep);margin:1.15rem 0;padding:1rem 1.2rem}
 footer{border-top:1px solid var(--line);color:var(--quiet);padding:1.35rem 0 2rem;font-size:.92rem}
 @media(max-width:650px){.grid{grid-template-columns:1fr}section{padding:2rem 0}}
+
+:root{--ink:#2e2522;--deep:#3b2823;--paper:#fff9ed;--line:#e1d3c5;--quiet:#584841;--accent:#9d3f29}
+.hero{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(.8rem,3vw,3rem);align-items:center}
+.hero-art{margin:0;background:#3b2823;padding:1.1rem;border-radius:1.5rem}
+.hero-art svg{display:block;width:100%;height:auto}
+.hero-art figcaption{color:#fff4e2;font-size:.86rem;margin:.65rem .3rem 0}
+.brand{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem;color:#6c4337;margin-bottom:1.7rem}
+.question{background:#f2e8da}
+.exercise{border-radius:1rem;background:#f2e8da;padding:clamp(1rem,3vw,1.6rem)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin:1rem 0}
+.fields label{display:block;font-weight:650;font-size:.93rem}
+.fields input{display:block;width:100%;margin-top:.3rem;font:inherit;color:var(--ink);background:#fffdf7;border:1px solid #9f8176;border-radius:.45rem;padding:.45rem}
+.fields input:focus-visible{outline:3px solid #a74129;outline-offset:2px}
+.exercise output{display:block;background:#fffaf1;border:1px solid #d1b7a7;border-radius:.6rem;padding:1rem;font-size:1.14rem;color:var(--deep);font-weight:700}
+.exercise .hint{font-size:.88rem;color:var(--quiet);margin:.7rem 0 0}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{margin-top:1rem}}
+@media(max-width:500px){.fields{grid-template-columns:1fr}}
+
 </style>
 <main>
-<header class="hero">
-<p class="eyebrow">Predictive Analytics Playbook · Field Study 01</p>
+<header class="hero"><div>
+<p class="brand">Jay Plus One · Ideas Get Better Together</p><p class="eyebrow">Predictive Analytics Playbook · Field Study 01</p>
 <h1>What’s worth predicting?</h1>
 <p class="intro">Start with a decision someone can change. For a transit fleet, the goal might be to catch a fault early enough to inspect a bus between shifts, instead of swapping it out mid-route.</p>
 <nav class="actions" aria-label="Start here">
 <a class="button" href="#case-studies">See the transit cases</a>
 <a class="button alt" href="#try-it">Try the example</a>
-</nav>
+</nav></div>
+<figure class="hero-art">
+<svg viewBox="0 0 620 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="route-title route-desc" font-family="system-ui,sans-serif">
+<title id="route-title">A warning creates a window to act</title><desc id="route-desc">Illustrative timeline. A signal changes first. An alert arrives in time to schedule an inspection, before a possible disruption.</desc>
+<rect x="8" y="8" width="604" height="314" rx="24" fill="#48322b"/>
+<path d="M55 86h510M55 130h510M55 174h510M55 218h510" stroke="#73574c" stroke-width="1"/>
+<text x="55" y="58" fill="#fbcbbb" font-size="23" font-weight="700" letter-spacing="1">THE WINDOW TO ACT</text>
+<rect x="255" y="86" width="235" height="130" rx="10" fill="#694a3d"/>
+<path d="M55 195 C115 192 155 192 192 182 S240 150 265 158 S314 142 340 136 S378 140 405 118 S456 125 490 91" fill="none" stroke="#ffac8e" stroke-width="5" stroke-linecap="round"/>
+<path d="M55 229h510" stroke="#ffe6d2" stroke-width="3" stroke-linecap="round"/>
+<path d="M255 183v48M368 174v57M490 108v123" stroke="#f8d5c4" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="255" cy="229" r="8" fill="#ffac8e"/><circle cx="368" cy="229" r="8" fill="#fff4e2"/><circle cx="490" cy="229" r="8" fill="#ffac8e"/>
+<text x="255" y="266" text-anchor="middle" fill="#fff4e2" font-size="21" font-weight="700">Alert</text>
+<text x="368" y="266" text-anchor="middle" fill="#fff4e2" font-size="21" font-weight="700">Inspect</text>
+<text x="490" y="266" text-anchor="middle" fill="#fff4e2" font-size="20" font-weight="700">Possible failure</text>
+<text x="55" y="300" fill="#fbcbbb" font-size="17">Earlier observations</text>
+</svg>
+<figcaption>Illustrative, not fleet data. The orange band is where a warning can still change the maintenance plan.</figcaption>
+</figure>
 </header>
 <section id="case-studies" aria-labelledby="cases-title">
 <p class="eyebrow">01 / What happened in the field</p>
@@ -70,8 +106,22 @@ footer{border-top:1px solid var(--line);color:var(--quiet);padding:1.35rem 0 2re
 <a href="https://github.com/jymiller/predictive-analytics-playbook/blob/main/design/experiment-brief.md">Experiment brief</a>
 </nav>
 </section>
+<section id="break-even" aria-labelledby="exercise-title">
+<p class="eyebrow">03 / Try the economics</p>
+<h2 id="exercise-title">How many failures pay for the pilot?</h2>
+<p>Change the sample numbers. Keep all costs on the same time basis, and count only incidents you actually avoid compared with what you do today.</p>
+<div class="exercise">
+<div class="fields">
+<label>Setup and operating cost ($)<input id="program-cost" type="number" min="0" step="1" value="6000"></label>
+<label>Extra inspections and shop time ($)<input id="inspection-cost" type="number" min="0" step="1" value="1500"></label>
+<label>Avoidable cost per incident ($)<input id="incident-value" type="number" min="1" step="1" value="2500"></label>
+</div>
+<output id="break-even-result" for="program-cost inspection-cost incident-value" aria-live="polite">3 avoided incidents to break even.</output>
+<p class="hint">Illustrative only. A timely alert is not an avoided incident. Count only the incremental loss avoided, and don’t count a repair twice if it’s merely moved earlier.</p>
+</div>
+</section>
 <section id="try-it" aria-labelledby="try-title">
-<p class="eyebrow">03 / Compare approaches</p>
+<p class="eyebrow">04 / Compare approaches</p>
 <h2 id="try-title">Try a small replay.</h2>
 <p>Run two inspection rules against the same fictional fleet and the same two-inspection budget. The demo shows how to compare caught events, missed events, and warning time. Its sample results do not validate either rule.</p>
 <nav class="actions" aria-label="Examples and source">
@@ -80,5 +130,25 @@ footer{border-top:1px solid var(--line);color:var(--quiet);padding:1.35rem 0 2re
 </nav>
 </section>
 </main>
-<footer>Platform-neutral research and examples. The runnable demo uses fictional data.</footer>
+<footer>Jay Plus One field lesson by John Miller. The runnable demo uses fictional data.</footer>
+<script>
+(() => {
+  const inputs = ['program-cost', 'inspection-cost', 'incident-value'].map(id => document.getElementById(id));
+  const result = document.getElementById('break-even-result');
+  const dollars = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0});
+  const refresh = () => {
+    const [program, inspections, value] = inputs.map(input => input.valueAsNumber);
+    if (!inputs.every(input => input.validity.valid) || ![program, inspections, value].every(Number.isFinite) || program < 0 || inspections < 0 || value <= 0) {
+      result.textContent = 'Enter non-negative costs and a positive avoidable cost per incident.';
+      return;
+    }
+    const total = program + inspections;
+    const n = Math.ceil(total / value);
+    if (!Number.isSafeInteger(n)) { result.textContent = 'Enter smaller numbers to calculate a result.'; return; }
+    result.textContent = n.toLocaleString('en-US') + ' avoided ' + (n === 1 ? 'incident' : 'incidents') + ' to break even on ' + dollars.format(total) + '.';
+  };
+  inputs.forEach(input => input.addEventListener('input', refresh));
+  refresh();
+})();
+</script>
 </html>

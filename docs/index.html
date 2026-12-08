@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What’s Worth Predicting? | Predictive Analytics Playbook</title>
+<meta name="description" content="A practical playbook for deciding which predictive analytics problems are worth solving, with two public transit case studies and a runnable example.">
+<style>
+:root{color-scheme:light;--ink:#202b2a;--deep:#163d37;--paper:#fbf8f0;--line:#d5ddd1;--quiet:#43524c;--accent:#934331}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.65 system-ui,sans-serif}
+main,footer{width:min(68rem,calc(100% - 2.5rem));margin:auto}
+a{color:var(--deep);font-weight:650;text-underline-offset:.22em}
+a:focus-visible{outline:3px solid #b64a32;outline-offset:4px}
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.04}
+h1{font-size:clamp(3rem,8.2vw,6.5rem);letter-spacing:-.055em;max-width:11ch;margin-bottom:1.25rem}
+h2{font-size:clamp(2rem,5vw,3.15rem);letter-spacing:-.035em;margin-bottom:1rem}
+h3{font-size:1.3rem;line-height:1.25;margin:.35rem 0 .65rem}
+.eyebrow{font-size:.76rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+.hero{padding:clamp(2.4rem,8vw,6rem) 0 2.8rem}
+.intro{max-width:52ch;font-size:1.2rem;color:var(--quiet)}
+section{padding:2.5rem 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+article{border:1px solid var(--line);background:#fffdf8;padding:clamp(1rem,3vw,1.75rem);border-radius:1rem}
+.metric{color:var(--deep);font:normal 2rem/1.2 Georgia,serif;margin-bottom:.6rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.3rem 0 0}
+.button{display:inline-block;background:var(--deep);color:white;border-radius:.5rem;padding:.6rem 1rem;text-decoration:none}
+.button.alt{background:transparent;color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
+.question{color:var(--deep);background:#e8efe7;border-left:4px solid var(--deep);margin:1.15rem 0;padding:1rem 1.2rem}
+footer{border-top:1px solid var(--line);color:var(--quiet);padding:1.35rem 0 2rem;font-size:.92rem}
+@media(max-width:650px){.grid{grid-template-columns:1fr}section{padding:2rem 0}}
+</style>
+<main>
+<header class="hero">
+<p class="eyebrow">Predictive Analytics Playbook · Field Study 01</p>
+<h1>What’s worth predicting?</h1>
+<p class="intro">Start with a decision someone can change. For a transit fleet, the goal might be to catch a fault early enough to inspect a bus between shifts, instead of swapping it out mid-route.</p>
+<nav class="actions" aria-label="Start here">
+<a class="button" href="#case-studies">See the transit cases</a>
+<a class="button alt" href="#try-it">Try the example</a>
+</nav>
+</header>
+<section id="case-studies" aria-labelledby="cases-title">
+<p class="eyebrow">01 / What happened in the field</p>
+<h2 id="cases-title">Two fleets, two lessons</h2>
+<div class="grid">
+<article>
+<p class="eyebrow">Albany, New York</p>
+<h3>Give the shop time to act.</h3>
+<p class="metric">2–6 days’ warning</p>
+<p>In a transit research case study, the Capital District Transportation Authority described how advance warning let it schedule work at a less disruptive time. Its initial pilot covered 22 vehicles.</p>
+<a href="https://www.nationalacademies.org/read/29236/chapter/6">Read the transit research case study</a>
+</article>
+<article>
+<p class="eyebrow">Ravenna, Italy</p>
+<h3>Pick a signal you can act on.</h3>
+<p class="metric">About 8% fewer breakdowns</p>
+<p>The Ravenna demonstrator combined oil-quality and onboard data. Its before-and-after comparison reported fewer breakdowns per distance driven. This is evidence from one demonstration, not a savings guarantee.</p>
+<a href="https://doi.org/10.1049/iet-its.2017.0207">Read the Ravenna study</a>
+</article>
+</div>
+</section>
+<section aria-labelledby="design-title">
+<p class="eyebrow">02 / Design before you build</p>
+<h2 id="design-title">Find a failure worth preventing.</h2>
+<p>Compare your top candidates on three things: the disruption they cause, how much actionable warning you can get, and what it costs the shop to act. Then compare the new alert with your current rule at the same inspection budget.</p>
+<p class="question"><strong>Start here:</strong> What were the top three causes of in-service bus swaps last year, and for which one would two days’ notice have changed what the shop did?</p>
+<nav class="actions" aria-label="Research and design">
+<a href="https://github.com/jymiller/predictive-analytics-playbook/blob/main/research/fleet-maintenance-value-case.md">Research and break-even test</a>
+<a href="https://github.com/jymiller/predictive-analytics-playbook/blob/main/design/experiment-brief.md">Experiment brief</a>
+</nav>
+</section>
+<section id="try-it" aria-labelledby="try-title">
+<p class="eyebrow">03 / Compare approaches</p>
+<h2 id="try-title">Try a small replay.</h2>
+<p>Run two inspection rules against the same fictional fleet and the same two-inspection budget. The demo shows how to compare caught events, missed events, and warning time. Its sample results do not validate either rule.</p>
+<nav class="actions" aria-label="Examples and source">
+<a class="button" href="https://github.com/jymiller/predictive-analytics-playbook/tree/main/implementations/python">Run the local example</a>
+<a class="button alt" href="https://github.com/jymiller/predictive-analytics-playbook">Browse the GitHub repo</a>
+</nav>
+</section>
+</main>
+<footer>Platform-neutral research and examples. The runnable demo uses fictional data.</footer>
+</html>

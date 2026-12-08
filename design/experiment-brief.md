@@ -1,6 +1,6 @@
 # Predictive analytics experiment brief
 
-Fill this in before choosing a model.
+Fill this in before choosing a model. For a worked example of choosing a problem worth solving, see the [fleet maintenance value case](../research/fleet-maintenance-value-case.md).
 
 | Decision | What to write down |
 | --- | --- |

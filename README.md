@@ -12,4 +12,4 @@ Start with a decision someone can act on. Define how early the prediction must a
 
 ## What is here today
 
-This is a design and evaluation playbook. There is no deployed model, no platform dependency, and no client data. The example links to public benchmark data without copying it into the repository.
+This is a design and evaluation playbook. The [local Python replay](implementations/python/README.md) runs on fictional data. There is no deployed model, required cloud platform, or client data. The example links to public benchmark data without copying it into the repository.

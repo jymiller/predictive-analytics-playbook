@@ -2,7 +2,7 @@
 
 The [design brief](../design/experiment-brief.md) defines the experiment. Implementations adapt it to a particular toolchain. They do not redefine it.
 
-A starting pattern could be a local notebook, a SQL-first workflow, or a managed batch pipeline. No implementation is included yet.
+The [local Python replay](python/README.md) is the first runnable example. A SQL-first workflow or a managed batch pipeline can implement the same contract.
 
 ## Shared handoff
 

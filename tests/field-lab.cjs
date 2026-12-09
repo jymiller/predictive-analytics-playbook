@@ -1,0 +1,56 @@
+const {chromium}=require('playwright');const assert=require('node:assert/strict');const fs=require('node:fs/promises');
+const path=require('node:path');const os=require('node:os');
+const root=path.resolve(__dirname,'..');
+const output=process.env.OUTPUT_DIR||os.tmpdir();
+const assets=Object.fromEntries(['field-lab.html','field-lab.js','field-lab.css','index.html'].map(name=>[name,require('node:fs').readFileSync(path.join(root,'docs',name),'utf8')]));
+
+(async()=>{
+const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{}),args:['--no-sandbox']});
+try {
+const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.route('https://playbook.test/**',async r=>{const name=new URL(r.request().url()).pathname.split('/').pop()||'index.html';if(name==='northbank-walkthrough.mp4')return r.fulfill({status:200,body:await fs.readFile(path.join(root,'docs','media',name)),contentType:'video/mp4'});const body=assets[name];return r.fulfill({status:body?200:404,body:body||'Not found',contentType:name.endsWith('.js')?'text/javascript':name.endsWith('.css')?'text/css':'text/html'});});
+await page.goto('https://playbook.test/field-lab.html');
+await page.waitForSelector('#comparison-svg');
+await page.getByText('Play or download the ready-made captioned video',{exact:true}).click();
+const savedVideo=await page.locator('video').evaluate(async v=>{if(v.readyState<1)await new Promise((resolve,reject)=>{v.onloadedmetadata=resolve;v.onerror=()=>reject(new Error('Saved video failed to load'));});return {width:v.videoWidth,height:v.videoHeight,duration:v.duration};});
+assert.equal(savedVideo.width,1280);assert.equal(savedVideo.height,720);assert.ok(savedVideo.duration>=35&&savedVideo.duration<=37);
+assert.match(await page.locator('#replay-summary').innerText(),/baseline 0\/3.*candidate 2\/3/);
+assert.match(await page.locator('#economics-result').innerText(),/3 avoided incidents.*\$0/);
+await page.locator('#budget').selectOption('4');
+assert.match(await page.locator('#replay-summary').innerText(),/baseline 1\/3.*candidate 3\/3/);
+assert.equal(await page.locator('#results tr').first().locator('td').nth(4).innerText(),'1');
+await page.locator('#budget').selectOption('1');assert.match(await page.locator('#replay-summary').innerText(),/candidate 1\/3/);
+await page.locator('#prevented').fill('0');assert.match(await page.locator('#economics-result').innerText(),/-\$7,500/);
+await page.locator('#loss').fill('0');assert.match(await page.locator('#economics-result').innerText(),/Enter valid/);
+await page.locator('#export-log').click();assert.match(await page.locator('#export-status').innerText(),/Fix/);
+await page.locator('#reset').click();assert.match(await page.locator('#economics-result').innerText(),/\$0/);
+await page.locator('#log-1').selectOption('Mandatory work takes priority');
+let [d]=await Promise.all([page.waitForEvent('download'),page.locator('#export-log').click()]);
+const snapshot=JSON.parse(await fs.readFile(await d.path(),'utf8'));assert.equal(snapshot.fictional,true);assert.equal(snapshot.replay.candidate.caught,2);assert.equal(snapshot.sampleSilentLog.records[1].status,'Mandatory work takes priority');
+[d]=await Promise.all([page.waitForEvent('download'),page.locator('#export-chart').click()]);
+const svg=await fs.readFile(await d.path(),'utf8');assert.match(svg,/candidate catches 2 of 3/);
+assert.match(svg,/fictional/);
+await page.locator('#next').click();assert.match(await page.locator('#scene-caption').innerText(),/2\/6/);
+await page.locator('#previous').click();assert.match(await page.locator('#scene-caption').innerText(),/1\/6/);
+await page.locator('#play').click();assert.equal(await page.locator('#play').innerText(),'Pause walkthrough');await page.locator('#play').click();
+const duplicateIds=await page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(x=>x.id);return ids.filter((v,i)=>ids.indexOf(v)!==i);});assert.deepEqual(duplicateIds,[]);
+const missingTargets=await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash));assert.deepEqual(missingTargets,[]);
+await page.locator('#watch').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,'field-lab-desktop.png')});
+await page.setViewportSize({width:390,height:844});await page.goto('https://playbook.test/field-lab.html');await page.waitForSelector('#comparison-svg');
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile page overflow');
+await page.screenshot({path:path.join(output,'field-lab-mobile.png')});
+await page.locator('#brief summary').click();assert.ok(await page.getByRole('heading',{name:'5. Economics: six-month decision basis'}).isVisible());
+await page.setViewportSize({width:1440,height:1000});
+await page.locator('#record').scrollIntoViewIfNeeded();
+console.log('PASS: replay budgets, incomplete follow-up, economics validation, JSON and SVG exports, walkthrough controls, brief rendering, anchors, mobile overflow');
+console.log('Checking actual 36-second video export...');
+[d]=await Promise.all([page.waitForEvent('download',{timeout:50000}),page.locator('#record').click()]);
+const video=await fs.readFile(await d.path());assert.ok(video.length>10000,'video file must contain frames');
+const videoPage=await browser.newPage();
+const metadata=await videoPage.evaluate(async b64=>{const v=document.createElement('video');v.src='data:video/webm;base64,'+b64;await new Promise((resolve,reject)=>{v.onloadedmetadata=resolve;v.onerror=reject;});return {width:v.videoWidth,height:v.videoHeight};},video.toString('base64'));
+assert.deepEqual(metadata,{width:1280,height:720});
+assert.deepEqual(errors,[]);
+console.log('PASS: WebM generated and decodable, '+video.length+' bytes, 1280x720; no page errors');
+await fs.copyFile(await d.path(),path.join(output,'fictional-field-lab-walkthrough.webm'));
+} finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1);});
